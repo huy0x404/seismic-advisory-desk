@@ -83,7 +83,7 @@ Read a finalized advisory
 **Instruction**
 
 ```
-Open https://seismic-advisory-desk-7ldyknspl.vercel.app. The Studio contract address `0x45AcB373F08f4C89c7006771E1fF641e36eCd0ac` is pinned in the first field; enter the USGS event ID us7000u6yx. Click "Read finalized advisory". Wait for the receipt panel; no wallet is needed for a read. Expect M5.9, tier moderate, reason "Meets the review threshold — advisory issued", status reviewed, origin 2026-12-18T07:06:48Z, and an "Official USGS event evidence" link pointing to the matching event ID. Then replace the ID with aka2026yyyrak and read again: expect M4.1, tier light, reason "Reviewed, but below the review threshold". The "On-chain policy" line must show M4.5, depth ceiling 700 km and "reviewed or manual". If the December events have aged out of the USGS feed, click "View archived sample" and confirm the panel states it is a labelled capture, not a live on-chain read.
+Open https://seismic-advisory-desk.vercel.app. The Studio contract address `0x45AcB373F08f4C89c7006771E1fF641e36eCd0ac` is pinned in the first field; enter the USGS event ID us7000u6yx. Click "Read finalized advisory". Wait for the receipt panel; no wallet is needed for a read. Expect M5.9, tier moderate, reason "Meets the review threshold — advisory issued", status reviewed, origin 2026-12-18T07:06:48Z, and an "Official USGS event evidence" link pointing to the matching event ID. Then replace the ID with aka2026yyyrak and read again: expect M4.1, tier light, reason "Reviewed, but below the review threshold". The "On-chain policy" line must show M4.5, depth ceiling 700 km and "reviewed or manual". If the December events have aged out of the USGS feed, click "View archived sample" and confirm the panel states it is a labelled capture, not a live on-chain read.
 ```
 
 **Optional second heading / instruction (write path)**
@@ -122,7 +122,7 @@ https://explorer-studio.genlayer.com/tx/0xa46db60e2ebd1ff3508ea15cbf698ed835bed6
 **Website · required**
 
 ```
-https://seismic-advisory-desk-7ldyknspl.vercel.app
+https://seismic-advisory-desk.vercel.app
 ```
 
 **GitHub**
