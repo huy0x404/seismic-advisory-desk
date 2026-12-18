@@ -4,15 +4,17 @@ Estimated time: 2 minutes. No wallet is needed for steps 1–3.
 
 ## Before you start
 
-You need the deployed Studio Dev address shown in the submission. Studio Dev can reset; if the pinned address is gone, use a local preview with `?contract=0x…` pointing at a fresh full-consensus deployment. The contract now takes **no constructor arguments** — the M4.5 / 700 km policy is compiled in.
+The app pins the deployed Studio (Studionet, chain 61999) address `0x45AcB373F08f4C89c7006771E1fF641e36eCd0ac`. Studio can reset; if the pinned address is gone, use a local preview with `?contract=0x…` pointing at a fresh full-consensus deployment. The contract takes **no constructor arguments** — the M4.5 / 700 km policy is compiled in.
 
 ## Step 1 — Read the advisory
 
 1. Open the live site.
-2. Paste the contract address into **Studio Dev contract address**.
+2. Confirm the pinned contract address in **Studio contract address**.
 3. Confirm the event ID is `us7000u6yx` and click **Read finalized advisory**.
 
-Expected:
+If no `assess` write has been finalized yet, the panel says "No finalized advisory recorded yet" — that is the correct state, not a failure. The values below are what appears after a write is finalized. The archived sample buttons show the same labelled capture offline.
+
+Expected after a finalized write:
 
 | Field | Value |
 | --- | --- |

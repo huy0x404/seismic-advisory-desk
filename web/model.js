@@ -1,6 +1,6 @@
-export const STUDIO_ID = 61997n;
+export const STUDIO_ID = 61999n;
 export const FEE_CEILING = 200000000000000000n;
-export const EXPLORER = 'https://explorer-studio-dev.genlayer.com';
+export const EXPLORER = 'https://explorer-studio.genlayer.com';
 export const FEED = 'https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson';
 export const TIERS = ['minimal', 'light', 'moderate', 'strong', 'major'];
 export const REASONS = ['advisory', 'informational_below_threshold'];

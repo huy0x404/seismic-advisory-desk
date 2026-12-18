@@ -36,7 +36,7 @@ Source: <https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojs
 
 ## Reviewer walkthrough
 
-1. Open the live page, paste the finalized Studio Dev address, and press **Read finalized advisory** for `us7000u6yx`. No wallet is needed. Expect M5.9, tier **moderate**, reason **advisory**, status reviewed, and the USGS event link.
+1. Open the live page (the Studio address is pinned), and press **Read finalized advisory** for `us7000u6yx`. No wallet is needed. Expect M5.9, tier **moderate**, reason **advisory**, status reviewed, and the USGS event link.
 2. Enter `aka2026yyyrak` and read again. Expect M4.1, tier **light**, reason **informational_below_threshold** — the transaction succeeds but the event does not meet the demo policy.
 3. Enter `aka2026yzbjmi` (an automatic event) and press **Prepare test transaction**. Expect the contract to refuse a receipt; no advisory is written.
 4. Use **View archived sample** if the 18 December events have aged out of the USGS feed. The badge states clearly that this is a capture, not a live read.
@@ -73,7 +73,7 @@ Local preview accepts `?contract=0x…`. The public build pins the deployed addr
 
 ## Deploy
 
-Deploy `contracts/seismic_advisory_desk.py` to **GenLayer Studio Dev (chain 61997)** with full consensus and **no constructor arguments**. The policy is compiled into the contract: review threshold M4.5 (`REVIEW_MAG10 = 45`) and depth ceiling 700 km (`MAX_DEPTH_KM = 700`). Leave every constructor field empty — there is nothing to fill in. There are no constructor funds and no dependency files.
+Deploy `contracts/seismic_advisory_desk.py` to **GenLayer Studio / Studionet (chain 61999)** with full consensus and **no constructor arguments**. The policy is compiled into the contract: review threshold M4.5 (`REVIEW_MAG10 = 45`) and depth ceiling 700 km (`MAX_DEPTH_KM = 700`). Leave every constructor field empty — there is nothing to fill in. There are no constructor funds and no dependency files.
 
 This version intentionally removed the configurable constructor after an earlier deploy was accepted with calldata `DgRhcmdzFQEB` (`{"args":[0,0]}`), which reverted with `ValueError: Review magnitude must be between M2.0 and M9.0`. The failed address `0x91252F67eC2EEc72467F612dC9ad2b922E8E1eEB` must not be used in the app or the submission. With no arguments, that failure mode is impossible.
 
@@ -92,10 +92,11 @@ Then run `npm run build` to regenerate `docs/`.
 | Intelligent Contract tests | 27 passed (26 synthetic + 1 captured-feed replay) |
 | Frontend unit tests | 3 passed |
 | Production build | passed |
-| Studio Dev deployment | **pending deployment by the project owner** |
-| Finalized live receipts | **pending deployment by the project owner** |
+| Studio deployment (chain 61999) | [finalized](https://explorer-studio.genlayer.com/tx/0xa46db60e2ebd1ff3508ea15cbf698ed835bed67c11a0b82752a1b551a012c292) · contract `0x45AcB373F08f4C89c7006771E1fF641e36eCd0ac` |
+| On-chain policy read | verified: M4.5 / 700 km / official USGS feed |
+| Finalized live receipts | pending first `assess` write from a browser wallet |
 
-Transaction links are intentionally left as placeholders rather than invented. Replace them only with real explorer URLs after a deployment.
+Deployment: [contract](https://explorer-studio.genlayer.com/address/0x45AcB373F08f4C89c7006771E1fF641e36eCd0ac) · [finalized deploy transaction](https://explorer-studio.genlayer.com/tx/0xa46db60e2ebd1ff3508ea15cbf698ed835bed67c11a0b82752a1b551a012c292). Receipt transaction links will be added after the two sample writes are finalized.
 
 ## Repository layout
 
@@ -112,4 +113,4 @@ docs/         Generated GitHub Pages site (npm run build)
 
 ## Scope and caveats
 
-A single authoritative publisher is not corroboration of its own claims. Magnitude and status can be revised by USGS; the first accepted observation is kept by design. The demo threshold, depth ceiling and tier bands are illustrative policy parameters, not safety guidance. Studio Dev fees are test GEN; the app never holds or transfers funds.
+A single authoritative publisher is not corroboration of its own claims. Magnitude and status can be revised by USGS; the first accepted observation is kept by design. The demo threshold, depth ceiling and tier bands are illustrative policy parameters, not safety guidance. Studio fees are test GEN; the app never holds or transfers funds.

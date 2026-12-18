@@ -1,5 +1,5 @@
 // Archived, labelled captures of finalized receipts from the 18 December 2026
-// Studio Dev run. The USGS all-day feed only keeps the most recent day, so a
+// Studio (Studionet) run. The USGS all-day feed only keeps the most recent day, so a
 // live re-read of these IDs may fail after the events age out. The archived
 // view is for walkthroughs only; it is not a substitute for on-chain state.
 export const ARCHIVED = {

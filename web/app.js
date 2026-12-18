@@ -1,11 +1,11 @@
 import './style.css';
 import {createClient} from 'genlayer-js';
-import {studioDevnet} from 'genlayer-js/chains';
+import {studionet} from 'genlayer-js/chains';
 import {fields, parseReceipt, maxFee, STUDIO_ID, EXPLORER, FEED} from './model.js';
 import {ARCHIVED} from './evidence.js';
 
 const $ = id => document.getElementById(id);
-const reader = createClient({chain: studioDevnet});
+const reader = createClient({chain: studionet});
 const SAVE_KEY = 'seismic-desk-studio-pending';
 let quote, busy = false, pending;
 try { pending = JSON.parse(sessionStorage.getItem(SAVE_KEY)); } catch {}
@@ -123,7 +123,7 @@ for (const button of document.querySelectorAll('[data-id]')) {
 }
 $('read').onclick = () => run(async () => {
   const ok = await read(getFields());
-  say(ok ? 'Loaded from finalized Studio Dev state.' : 'No finalized advisory recorded yet.');
+  say(ok ? 'Loaded from finalized Studio state.' : 'No finalized advisory recorded yet.');
 });
 for (const button of document.querySelectorAll('[data-archived]')) {
   button.onclick = () => {
@@ -138,7 +138,7 @@ for (const button of document.querySelectorAll('[data-archived]')) {
 async function checkWallet(providerValue, expected) {
   if (!providerValue?.request) throw Error('Connect OKX or another browser wallet first.');
   if (BigInt(await providerValue.request({method: 'eth_chainId'})) !== STUDIO_ID) {
-    throw Error('Switch your wallet to GenLayer Studio Dev (61997). No spend was requested.');
+    throw Error('Switch your wallet to GenLayer Studio (chain 61999). No spend was requested.');
   }
   const account = (await providerValue.request({method: 'eth_accounts'}))[0];
   if (!account || expected && account.toLowerCase() !== expected.toLowerCase()) {
@@ -154,7 +154,7 @@ $('prepare').onclick = () => run(async () => {
   if (!p?.request) throw Error('Install or unlock a browser wallet for writes.');
   await p.request({method: 'eth_requestAccounts'});
   const account = await checkWallet(p);
-  const writer = createClient({chain: studioDevnet, account, provider: p});
+  const writer = createClient({chain: studionet, account, provider: p});
   const fees = await deadline(writer.estimateTransactionFeesForWrite(writeArgs(q)));
   const fee = maxFee(fees);
   quote = { ...q, p, account, fees, until: Date.now() + 60000 };
@@ -189,7 +189,7 @@ $('send').onclick = () => run(async () => {
     throw Error('Inputs changed. Prepare again.');
   }
   await checkWallet(q.p, q.account);
-  const writer = createClient({chain: studioDevnet, account: q.account, provider: q.p});
+  const writer = createClient({chain: studionet, account: q.account, provider: q.p});
   persist({address: q.address, event: q.event});
   say('Waiting for wallet confirmation.');
   let hash;
@@ -213,11 +213,9 @@ $('send').onclick = () => run(async () => {
   await check();
 });
 
-// Studio Dev deployment address is pinned on the public page; local previews
-// accept ?contract=0x… so a reviewer can point at their own deployment.
-// Set this to the finalized Studio Dev address after deployment. Until then
-// the public page accepts an address pasted by the reviewer.
-const publishedAddress = '';
+// Studio (Studionet, chain 61999) deployment address is pinned on the public
+// page; local previews accept ?contract=0x… for another deployment.
+const publishedAddress = '0x45AcB373F08f4C89c7006771E1fF641e36eCd0ac';
 const local = ['127.0.0.1', 'localhost'].includes(location.hostname);
 const urlAddress = local ? new URL(location.href).searchParams.get('contract') : publishedAddress;
 if (!local && publishedAddress) $('contract').readOnly = true;
