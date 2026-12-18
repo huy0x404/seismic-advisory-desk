@@ -16,7 +16,8 @@ function persist(value) {
 const writeArgs = q => ({address: q.address, functionName: 'assess', args: [q.event], value: 0n});
 const getFields = () => fields($('contract').value.trim(), $('event').value.trim());
 const say = text => { $('notice').textContent = text; };
-const provider = () => window.okxwallet?.ethereum ?? window.okxwallet ?? window.ethereum;
+const provider = () => window.okxwallet?.ethereum ?? window.okxwallet ?? window.ethereum ??
+  window.tokenpocket?.ethereum ?? window.tokenpocket ?? null;
 const deadline = (promise, ms = 18000) => {
   let timer;
   return Promise.race([promise, new Promise((_, reject) => {
@@ -149,11 +150,16 @@ async function checkWallet(providerValue, expected) {
 $('prepare').onclick = () => run(async () => {
   if (pending) throw Error('A previous transaction is pending. Check the Explorer first.');
   const q = getFields();
-  if (await read(q)) { say('This advisory is already finalized. No new transaction is necessary.'); return; }
   const p = provider();
-  if (!p?.request) throw Error('Install or unlock a browser wallet for writes.');
-  await p.request({method: 'eth_requestAccounts'});
+  if (!p?.request) {
+    throw Error('No browser wallet detected. Open this page in Chrome or Edge with OKX or MetaMask installed and unlocked.');
+  }
+  // Ask for accounts in the click handler before any await, otherwise the
+  // browser/wallet can suppress the popup because the user gesture expired.
+  const requested = await p.request({method: 'eth_requestAccounts'});
+  if (!requested?.[0]) throw Error('The wallet did not share an account.');
   const account = await checkWallet(p);
+  if (await read(q)) { say('This advisory is already finalized. No new transaction is necessary.'); return; }
   const writer = createClient({chain: studionet, account, provider: p});
   const fees = await deadline(writer.estimateTransactionFeesForWrite(writeArgs(q)));
   const fee = maxFee(fees);
@@ -226,4 +232,25 @@ if (pending) {
   say(pending.hash ? 'Check finality for the saved transaction.' :
     'Broadcast status is unknown. Check wallet activity before sending again.');
 }
+
+async function refreshWalletStatus() {
+  const el = $('wallet');
+  if (!el) return;
+  const p = provider();
+  if (!p?.request) {
+    el.textContent = 'No wallet detected. Open in Chrome/Edge with OKX or MetaMask installed.';
+    return;
+  }
+  try {
+    const accounts = await p.request({method: 'eth_accounts'});
+    const chain = BigInt(await p.request({method: 'eth_chainId'}));
+    el.textContent = accounts[0]
+      ? 'Wallet ' + accounts[0].slice(0, 6) + '…' + accounts[0].slice(-4) + ' · chain ' + chain
+      : 'Wallet found but locked. Unlock it, then prepare a transaction.';
+  } catch (error) {
+    el.textContent = 'Wallet detected but not readable: ' + String(error.message || error).slice(0, 80);
+  }
+}
+
 controls();
+refreshWalletStatus();

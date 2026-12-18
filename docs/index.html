@@ -4,8 +4,8 @@
 .built-on img{display:block;width:20px;height:20px;object-fit:contain}
 .built-on:hover{border-color:var(--lime)}
 @media(max-width:540px){header{flex-wrap:wrap;justify-content:flex-start;gap:.65rem;padding:.8rem 0}.header-details{justify-content:flex-start}}
-</style>  <script type="module" crossorigin src="./assets/index-Bwrj9WpO.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-D4LJOcoR.css">
+</style>  <script type="module" crossorigin src="./assets/index-D0Jsj5J9.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CYKlsyba.css">
 </head>
 <body><main>
 <header><div class="brand"><span class="logo">SA</span> SEISMIC ADVISORY DESK</div><div class="header-details"><a class="built-on" href="https://genlayer.com/" target="_blank" rel="noopener noreferrer"><img src="./genlayer-mark-white.svg" alt="" width="20" height="20">Built on GenLayer</a><span class="badge">GENLAYER STUDIO · 61999</span></div></header>
@@ -17,7 +17,8 @@
 <div class="examples"><button data-id="us7000u6yx">M5.9 · advisory</button><button data-id="aka2026yyyrak">M4.1 · informational</button><button data-id="aka2026yzbjmi">automatic · rejected</button></div>
 <div class="examples"><button data-archived="us7000u6yx">View archived sample</button><button data-archived="aka2026yyyrak">View archived sample 2</button></div>
 <div class="actions"><button id="read">Read finalized advisory</button><button id="prepare">Prepare test transaction</button><button id="send" hidden>Open wallet confirmation</button><button id="check" hidden>Check finality</button></div>
-<p id="notice" role="status" aria-live="polite">No contract selected. A wallet is not needed to read advisories.</p><a id="txlink" target="_blank" rel="noopener noreferrer" hidden>View transaction in Explorer ↗</a></section>
+<p id="wallet" class="wallet" role="status" aria-live="polite">Checking wallet…</p>
+<p id="notice" role="status" aria-live="polite">Reading needs no wallet. To write, connect OKX or MetaMask on chain 61999.</p><a id="txlink" target="_blank" rel="noopener noreferrer" hidden>View transaction in Explorer ↗</a></section>
 <section class="panel receipt"><div class="kicker">03 / CONSENSUS RECORD</div><h2>Seismic advisory</h2><div id="receipt" aria-live="polite"><p>No finalized receipt loaded.</p></div><div class="rule" id="rule">The live contract policy appears here after a successful read.</div></section>
 </div><footer>Demo policy only. The app reports official USGS observations, not a prediction or a safety instruction. The feed keeps only the most recent day, so old event IDs may no longer resolve. No funds are held or transferred.</footer>
 </main></body></html>
