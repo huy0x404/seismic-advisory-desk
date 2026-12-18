@@ -1,6 +1,6 @@
 # GenLayer Projects — submission fields
 
-Everything below is ready to paste into the application form. Website, GitHub and contract/explorer links are filled in. The only remaining **[FILL]** items are the optional demo video and the two receipt transactions that will exist after a steward write. Do not paste placeholder links.
+Everything below is ready to paste into the application form. Website, GitHub, contract, explorer and both finalized receipt transactions are filled in. The only remaining **[FILL]** is the optional demo video — leave that field blank if no recording is available.
 
 ---
 
@@ -100,7 +100,7 @@ Instruction: Enter a currently reviewed USGS event ID from https://earthquake.us
 **Expected verification outcome** *(visible only to owner and stewards)*
 
 ```
-The steward sees the on-chain policy line "review at M4.5 · depth ceiling 700 km · only reviewed or manual events" from the pinned contract, proving the address is the deployed Intelligent Contract. Once an `assess` write has been finalized for us7000u6yx, the receipt panel fills from finalized contract state: magnitude 5.9, advisory tier moderate, status reviewed, reason advisory, review threshold M4.5, depth 104.467 km, origin 2026-12-18T07:06:48.000Z, and a USGS event link. Before that first write the panel correctly says "No finalized advisory recorded yet" — the app never fabricates a receipt. The policy line reads "review at M4.5 · depth ceiling 700 km · only reviewed or manual events". Reading aka2026yyyrak yields magnitude 4.1, tier light and reason informational_below_threshold without any new transaction. Entering automatic event aka2026yzbjmi produces no receipt. The result cannot be produced by the browser: it is returned by readContract on the deployed Intelligent Contract. The pinned contract is `0x45AcB373F08f4C89c7006771E1fF641e36eCd0ac` with finalized deploy transaction `0xa46db60e2ebd1ff3508ea15cbf698ed835bed67c11a0b82752a1b551a012c292` on Studio (chain 61999); a mismatched address instead reports "Address did not return a Seismic Advisory Desk policy."
+The steward sees the on-chain policy line "review at M4.5 · depth ceiling 700 km · only reviewed or manual events" from the pinned contract, proving the address is the deployed Intelligent Contract. Reading `us7000u6yx` returns a finalized receipt: magnitude 5.9, advisory tier moderate, status reviewed, reason advisory, review threshold M4.5, depth 104.467 km, origin 2026-12-18T07:06:48.000Z, last reviewed 2026-12-18T09:52:28.000Z, and a USGS event link. Reading `aka2026yyyrak` returns magnitude 4.1, tier light, reason informational_below_threshold, last reviewed 2026-12-18T10:18:41.000Z, with no new transaction. Entering automatic event `aka2026yzbjmi` produces no receipt ("No finalized receipt for this event") — a low-quality observation is not converted into a negative verdict. The result cannot be produced by the browser: it is returned by `readContract` on the deployed Intelligent Contract and confirmed by the two finalized writes linked as evidence. Pinned contract `0x45AcB373F08f4C89c7006771E1fF641e36eCd0ac`, deploy tx `0xa46db60e2ebd1ff3508ea15cbf698ed835bed67c11a0b82752a1b551a012c292`, Studio chain 61999; a mismatched address instead reports "Address did not return a Seismic Advisory Desk policy."
 ```
 
 **Contract link 1 (optional)**
@@ -139,8 +139,8 @@ https://github.com/huy0x404/seismic-advisory-desk
 
 Additional evidence links to add after the two sample writes are finalized, if the form allows more than one:
 
-- Finalized advisory transaction: `[FILL — explorer tx URL]`
-- Finalized informational transaction: `[FILL — explorer tx URL]`
+- Finalized advisory transaction (`us7000u6yx`, M5.9 / moderate / advisory): https://explorer-studio.genlayer.com/tx/0x912c25b016282e1fe24fda44dbc2590e82324fe4962ac5bbac43730d692ae756
+- Finalized informational transaction (`aka2026yyyrak`, M4.1 / light / informational_below_threshold): https://explorer-studio.genlayer.com/tx/0x34f908f0b59d0250402981415329c73f9f78b045883694905a4db1de4e4ecd81
 - Captured USGS feed used by the replay test: repository path `fixtures/usgs-all-day-2026-12-18.json`
 
 ---
@@ -149,7 +149,7 @@ Additional evidence links to add after the two sample writes are finalized, if t
 
 - [x] Deploy `contracts/seismic_advisory_desk.py` to Studio (chain 61999) with **no constructor arguments** — finalized at `0xa46db60e2ebd1ff3508ea15cbf698ed835bed67c11a0b82752a1b551a012c292`, contract `0x45AcB373F08f4C89c7006771E1fF641e36eCd0ac`. The earlier failed `{"args":[0,0]}` address is not used.
 - [x] Pin `publishedAddress` in `web/app.js`, rebuild, and deploy the site to Vercel. Website and GitHub links are filled in.
+- [x] Finalize the two sample writes and add both transaction links as evidence.
 - [ ] Optional: record a demo video and replace the remaining demo **[FILL]**.
-- [ ] Run the two sample writes once so the receipt transaction links can be added as evidence.
 - [ ] Confirm the two sample event IDs still resolve in the live feed, or rely on the labelled archived samples.
 - [ ] Record a short demo video if one is available; the field is optional.

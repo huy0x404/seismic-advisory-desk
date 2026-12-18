@@ -94,9 +94,9 @@ Then run `npm run build` to regenerate `docs/`.
 | Production build | passed |
 | Studio deployment (chain 61999) | [finalized](https://explorer-studio.genlayer.com/tx/0xa46db60e2ebd1ff3508ea15cbf698ed835bed67c11a0b82752a1b551a012c292) · contract `0x45AcB373F08f4C89c7006771E1fF641e36eCd0ac` |
 | On-chain policy read | verified: M4.5 / 700 km / official USGS feed |
-| Finalized live receipts | pending first `assess` write from a browser wallet |
+| Finalized live receipts | 2 finalized: [advisory](https://explorer-studio.genlayer.com/tx/0x912c25b016282e1fe24fda44dbc2590e82324fe4962ac5bbac43730d692ae756) and [informational](https://explorer-studio.genlayer.com/tx/0x34f908f0b59d0250402981415329c73f9f78b045883694905a4db1de4e4ecd81) |
 
-Deployment: [contract](https://explorer-studio.genlayer.com/address/0x45AcB373F08f4C89c7006771E1fF641e36eCd0ac) · [finalized deploy transaction](https://explorer-studio.genlayer.com/tx/0xa46db60e2ebd1ff3508ea15cbf698ed835bed67c11a0b82752a1b551a012c292). Receipt transaction links will be added after the two sample writes are finalized.
+Deployment: [contract](https://explorer-studio.genlayer.com/address/0x45AcB373F08f4C89c7006771E1fF641e36eCd0ac) · [finalized deploy transaction](https://explorer-studio.genlayer.com/tx/0xa46db60e2ebd1ff3508ea15cbf698ed835bed67c11a0b82752a1b551a012c292). Both writes were approved in a browser wallet on Studio (61999), returned value 0 GEN, and are verified by `node scripts/verify-live.mjs`. The live `reviewed_at` of `aka2026yyyrak` (`10:18:41Z`) is newer than the archived capture because USGS revised the record before the write; the first accepted observation is immutable.
 
 ## Repository layout
 
