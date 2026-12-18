@@ -136,11 +136,34 @@ for (const button of document.querySelectorAll('[data-archived]')) {
     say('Showing the labelled archived sample. Feed records may have aged out.');
   };
 }
+const STUDIO_CHAIN = {
+  chainId: '0xf22f',
+  chainName: 'GenLayer Studio',
+  nativeCurrency: {name: 'GEN', symbol: 'GEN', decimals: 18},
+  rpcUrls: ['https://studio.genlayer.com/api'],
+  blockExplorerUrls: ['https://explorer-studio.genlayer.com'],
+};
+async function ensureStudioChain(wallet) {
+  const current = BigInt(await wallet.request({method: 'eth_chainId'}));
+  if (current === STUDIO_ID) return;
+  try {
+    await wallet.request({method: 'wallet_switchEthereumChain',
+                          params: [{chainId: STUDIO_CHAIN.chainId}]});
+  } catch (error) {
+    const code = error?.code ?? error?.data?.originalError?.code;
+    if (code !== 4902) {
+      throw Error('Switch your wallet to GenLayer Studio (chain 61999). No spend was requested.');
+    }
+    await wallet.request({method: 'wallet_addEthereumChain', params: [STUDIO_CHAIN]});
+  }
+  const after = BigInt(await wallet.request({method: 'eth_chainId'}));
+  if (after !== STUDIO_ID) {
+    throw Error('Wallet is still on chain ' + after + '. Select GenLayer Studio (61999).');
+  }
+}
 async function checkWallet(providerValue, expected) {
   if (!providerValue?.request) throw Error('Connect OKX or another browser wallet first.');
-  if (BigInt(await providerValue.request({method: 'eth_chainId'})) !== STUDIO_ID) {
-    throw Error('Switch your wallet to GenLayer Studio (chain 61999). No spend was requested.');
-  }
+  await ensureStudioChain(providerValue);
   const account = (await providerValue.request({method: 'eth_accounts'}))[0];
   if (!account || expected && account.toLowerCase() !== expected.toLowerCase()) {
     throw Error('Wallet account changed or is disconnected.');
@@ -244,9 +267,12 @@ async function refreshWalletStatus() {
   try {
     const accounts = await p.request({method: 'eth_accounts'});
     const chain = BigInt(await p.request({method: 'eth_chainId'}));
-    el.textContent = accounts[0]
-      ? 'Wallet ' + accounts[0].slice(0, 6) + '…' + accounts[0].slice(-4) + ' · chain ' + chain
-      : 'Wallet found but locked. Unlock it, then prepare a transaction.';
+    if (!accounts[0]) {
+      el.textContent = 'Wallet found but locked. Unlock it, then prepare a transaction.';
+    } else {
+      const base = 'Wallet ' + accounts[0].slice(0, 6) + '…' + accounts[0].slice(-4) + ' · chain ' + chain;
+      el.textContent = chain === STUDIO_ID ? base + ' ✓' : base + ' — wrong chain, Prepare will switch it';
+    }
   } catch (error) {
     el.textContent = 'Wallet detected but not readable: ' + String(error.message || error).slice(0, 80);
   }
