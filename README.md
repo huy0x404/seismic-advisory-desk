@@ -2,6 +2,8 @@
 
 [![Built on GenLayer](https://img.shields.io/badge/built%20on-GenLayer-9ce6b0)](https://genlayer.com/)
 
+**[Live demo](https://seismic-advisory-desk-7ldyknspl.vercel.app)** · **[Source](https://github.com/huy0x404/seismic-advisory-desk)**
+
 A GenLayer app for emergency managers, insurers and data-journalism teams. It turns a **reviewed USGS earthquake event** into a durable, reproducible advisory receipt whose decision is made by GenLayer consensus, not by the browser.
 
 - The browser calls the Intelligent Contract through `genlayer-js`. Reading the policy and finalized receipts needs no wallet.

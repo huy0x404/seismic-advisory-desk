@@ -1,6 +1,6 @@
 # GenLayer Projects — submission fields
 
-Everything below is ready to paste into the application form. Items marked **[FILL]** need the real deployed address / live URL after deployment. Do not paste placeholder links.
+Everything below is ready to paste into the application form. The website and GitHub links are already filled in. Only contract/explorer links marked **[FILL]** remain until the no-argument contract is deployed. Do not paste placeholder links.
 
 ---
 
@@ -122,19 +122,19 @@ The steward sees the receipt panel filled from finalized contract state for us70
 **Website · required**
 
 ```
-[FILL — https://<owner>.github.io/seismic-advisory-desk/]
+https://seismic-advisory-desk-7ldyknspl.vercel.app
 ```
 
 **GitHub**
 
 ```
-[FILL — https://github.com/<owner>/seismic-advisory-desk]
+https://github.com/huy0x404/seismic-advisory-desk
 ```
 
 **Evidence & Supporting Information → GitHub Repository**
 
 ```
-[FILL — https://github.com/<owner>/seismic-advisory-desk]
+https://github.com/huy0x404/seismic-advisory-desk
 ```
 
 Additional evidence links to add after deployment, if the form allows more than one:
@@ -148,7 +148,7 @@ Additional evidence links to add after deployment, if the form allows more than 
 ## Before submitting
 
 - [ ] Deploy `contracts/seismic_advisory_desk.py` to Studio Dev with **no constructor arguments** (policy M4.5 / 700 km is compiled in) and wait for finality. Do not reuse the failed address `0x91252F67eC2EEc72467F612dC9ad2b922E8E1eEB` from the earlier `{"args":[0,0]}` attempt.
-- [ ] Replace every **[FILL]** placeholder above with the real address, explorer links and live URL.
+- [ ] Replace the remaining **[FILL]** placeholders with the new contract address and real explorer links. The website and GitHub links are already filled in.
 - [ ] Set `publishedAddress` in `web/app.js`, then run `npm run build` and publish `docs/` to GitHub Pages.
 - [ ] Confirm the two sample event IDs still resolve in the live feed, or rely on the labelled archived samples.
 - [ ] Record a short demo video if one is available; the field is optional.
